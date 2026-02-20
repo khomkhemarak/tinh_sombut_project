@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Tinh Sombut</title>
+    <link rel="stylesheet" href="{% static 'registration/loginstyle.css' %}">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <div class="logo">TINH SOMBUT</div>
+        <h2>Welcome back</h2>
+        <p class="subtitle">Enter your credentials to access your trips.</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-login">Sign In</button>
+        </form>
+
+        <a href="{% url 'register' %}" class="btn btn-reg">New here? Create account</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinh Sombut</title>
+    <link rel="stylesheet" href="{% static 'tickets/style.css' %}">
+</head>
+<body>
+    <nav>
+        <div class="logo">TINH SOMBUT</div>
+        <div class="nav-links">
+            <a href="{% url 'home' %}" class="nav-link">Home</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'my_bookings' %}" class="nav-link">My Tickets</a>
+                <div style="background: rgba(255,255,255,0.05); padding: 8px 15px; border-radius: 12px; display: flex; align-items: center; gap: 8px;">
+                    <span style="color: #a855f7;">✦</span>
+                    <span style="font-weight: 600;">{{ user.username }}</span>
+                </div>
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-auth btn-logout">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn-auth btn-login">Login</a>
+                <a href="{% url 'register' %}" class="btn-auth btn-register">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>

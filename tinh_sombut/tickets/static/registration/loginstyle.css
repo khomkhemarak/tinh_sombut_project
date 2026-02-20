@@ -1,0 +1,85 @@
+:root {
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --bg-color: #0f172a; 
+            --card-bg: #1e293b;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-secondary: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-image: radial-gradient(circle at top right, rgba(99, 102, 241, 0.1), transparent);
+        }
+
+        .login-box {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 28px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        h2 { margin-bottom: 10px; letter-spacing: -1px; }
+        p.subtitle { color: var(--text-secondary); margin-bottom: 30px; font-size: 0.9rem; }
+
+        /* Django Form Styling */
+        form p { text-align: left; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-secondary); font-size: 0.85rem; }
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #0f172a;
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            color: white;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-login { background: var(--primary-gradient); color: white; margin-top: 10px; }
+        .btn-login:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        .btn-reg {
+            background: transparent;
+            color: white;
+            border: 1px solid var(--glass-border);
+            text-decoration: none;
+            display: block;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            padding: 12px;
+        }
+        .btn-reg:hover { background: rgba(255,255,255,0.05); }

@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join | Tinh Sombut</title>
+    <link rel="stylesheet" href="{% static 'registration/registerstyle.css' %}">
+    
+</head>
+<body>
+    <div class="register-box">
+        <div class="logo">TINH SOMBUT</div>
+        <h2>Create account</h2>
+        <p class="subtitle">Start your journey across Cambodia today.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-join">Get Started</button>
+        </form>
+
+        <div class="footer-link">
+            Already have an account? <a href="{% url 'login' %}">Sign in</a>
+        </div>
+    </div>
+</body>
+</html>

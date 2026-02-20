@@ -1,0 +1,23 @@
+{% extends 'tickets/base.html' %} {% load static %}
+
+{% block content %}
+<div class="container">
+    <h2 style="font-size: 2rem; margin-bottom: 30px;">Your Ticket Wallet</h2>
+    <div class="grid">
+        {% for booking in bookings %}
+        <div class="card" style="border-left: 4px solid #a855f7;">
+            <span class="badge">{{ booking.trip.get_transport_type_display }}</span>
+            <h3 style="margin: 15px 0 5px;">{{ booking.trip.origin }} &rarr; {{ booking.trip.destination }}</h3>
+            <p style="color: var(--text-secondary);">Booked on: {{ booking.booked_at|date:"M d, Y" }}</p>
+            <hr>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-weight: bold;">Ticket ID: #{{ booking.id }}</span>
+                <span style="color: #27ae60; font-weight: 800;">CONFIRMED</span>
+            </div>
+        </div>
+        {% empty %}
+        <p style="color: var(--text-secondary); text-align: center;">Your wallet is empty. Ready for an adventure?</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
